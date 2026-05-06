@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #1e1e1e;
+      color: #e0e0e0;
+      padding: 16px;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    h2 {
+      font-size: 12px;
+      font-weight: 600;
+      margin: 16px 0 8px;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: #bbb;
+    }
+    select, button {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #2a2a2a;
+      color: #e0e0e0;
+      font-size: 12px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    select:hover, button:hover {
+      border-color: #666;
+    }
+    select:focus, button:focus {
+      border-color: #0d99ff;
+    }
+    .tab-bar {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 14px;
+      background: #2a2a2a;
+      border-radius: 8px;
+      padding: 3px;
+    }
+    .tab {
+      flex: 1;
+      padding: 8px 0;
+      text-align: center;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      color: #888;
+      transition: all 0.15s;
+    }
+    .tab.active {
+      background: #0d99ff;
+      color: #fff;
+    }
+    .tab:hover:not(.active) {
+      color: #ccc;
+    }
+    button.primary {
+      background: #0d99ff;
+      border-color: #0d99ff;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 10px;
+    }
+    button.primary:hover {
+      background: #0b85e0;
+    }
+    button.secondary {
+      background: #333;
+      border-color: #555;
+      color: #ccc;
+      cursor: pointer;
+    }
+    button.secondary:hover {
+      background: #444;
+    }
+    .section {
+      display: none;
+    }
+    .section.active {
+      display: block;
+    }
+    .grid-spec {
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .grid-spec-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .grid-spec-detail {
+      font-size: 11px;
+      color: #999;
+      line-height: 1.6;
+    }
+    .grid-spec-detail span {
+      color: #0d99ff;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .checkbox-row input[type="checkbox"] {
+      accent-color: #0d99ff;
+    }
+    .checkbox-row label {
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #444;
+      margin: 12px 0;
+    }
+    .info {
+      font-size: 11px;
+      color: #777;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-row button {
+      flex: 1;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>M3 & iOS Layout Grids</h1>
+
+  <div class="tab-bar">
+    <div class="tab active" data-tab="m3">Material 3</div>
+    <div class="tab" data-tab="ios">iOS</div>
+  </div>
+
+  <!-- M3 Section -->
+  <div id="m3" class="section active">
+    <p class="info">Create frames with M3 layout grids for all window size classes.</p>
+
+    <label>Window Size Class</label>
+    <select id="m3-breakpoint">
+      <option value="compact">Compact (&lt;600dp) - Phone portrait</option>
+      <option value="medium">Medium (600-839dp) - Tablet portrait</option>
+      <option value="expanded">Expanded (840-1199dp) - Tablet landscape</option>
+      <option value="large">Large (1200-1599dp) - Desktop</option>
+      <option value="xlarge">Extra Large (1600dp+) - Ultra-wide</option>
+      <option value="all">All Size Classes</option>
+    </select>
+
+    <label>Layout Type</label>
+    <select id="m3-layout">
+      <option value="column">Column Grid</option>
+      <option value="square">Square Grid (8dp)</option>
+      <option value="both">Both Column + Square</option>
+    </select>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="m3-frame" checked>
+      <label for="m3-frame">Create frame with grid</label>
+    </div>
+
+    <div class="grid-spec" id="m3-spec">
+      <div class="grid-spec-title">Grid Spec</div>
+      <div class="grid-spec-detail" id="m3-spec-detail"></div>
+    </div>
+
+    <button class="primary" id="m3-apply">Create M3 Grid</button>
+  </div>
+
+  <!-- iOS Section -->
+  <div id="ios" class="section">
+    <p class="info">Create frames with iOS layout grids for all device sizes.</p>
+
+    <label>Device Size Class</label>
+    <select id="ios-breakpoint">
+      <optgroup label="iPhone">
+        <option value="iphone-se">iPhone SE (375 x 667)</option>
+        <option value="iphone-13mini">iPhone 13 mini (375 x 812)</option>
+        <option value="iphone-15">iPhone 15 (393 x 852)</option>
+        <option value="iphone-15pro">iPhone 15 Pro (393 x 852)</option>
+        <option value="iphone-15promax">iPhone 15 Pro Max (430 x 932)</option>
+        <option value="iphone-16">iPhone 16 (393 x 852)</option>
+        <option value="iphone-16promax">iPhone 16 Pro Max (440 x 956)</option>
+      </optgroup>
+      <optgroup label="iPad">
+        <option value="ipad-mini">iPad Mini (744 x 1133)</option>
+        <option value="ipad-air">iPad Air (820 x 1180)</option>
+        <option value="ipad-pro">iPad Pro 11" (834 x 1194)</option>
+        <option value="ipad-pro-13">iPad Pro 13" (1024 x 1366)</option>
+      </optgroup>
+      <optgroup label="All">
+        <option value="all-phones">All iPhones</option>
+        <option value="all-ipads">All iPads</option>
+        <option value="all">All Devices</option>
+      </optgroup>
+    </select>
+
+    <label>Layout Type</label>
+    <select id="ios-layout">
+      <option value="column">Column Grid</option>
+      <option value="square">Square Grid (8pt)</option>
+      <option value="both">Both Column + Square</option>
+    </select>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="ios-frame" checked>
+      <label for="ios-frame">Create frame with grid</label>
+    </div>
+
+    <div class="grid-spec" id="ios-spec">
+      <div class="grid-spec-title">Grid Spec</div>
+      <div class="grid-spec-detail" id="ios-spec-detail"></div>
+    </div>
+
+    <button class="primary" id="ios-apply">Create iOS Grid</button>
+  </div>
+
+  <script>
+    const M3_SPECS = {
+      compact:  { width: 360, height: 800, columns: 4, margin: 16, gutter: 16, name: 'Compact (360dp)' },
+      medium:   { width: 600, height: 960, columns: 8, margin: 24, gutter: 16, name: 'Medium (600dp)' },
+      expanded: { width: 840, height: 1200, columns: 12, margin: 24, gutter: 24, name: 'Expanded (840dp)' },
+      large:    { width: 1280, height: 900, columns: 12, margin: 24, gutter: 24, name: 'Large (1280dp)' },
+      xlarge:   { width: 1600, height: 1000, columns: 12, margin: 24, gutter: 24, name: 'Extra Large (1600dp)' },
+    };
+
+    const IOS_SPECS = {
+      'iphone-se':       { width: 375, height: 667, columns: 4, margin: 16, gutter: 16, name: 'iPhone SE' },
+      'iphone-13mini':   { width: 375, height: 812, columns: 4, margin: 16, gutter: 16, name: 'iPhone 13 mini' },
+      'iphone-15':       { width: 393, height: 852, columns: 4, margin: 16, gutter: 16, name: 'iPhone 15' },
+      'iphone-15pro':    { width: 393, height: 852, columns: 4, margin: 16, gutter: 16, name: 'iPhone 15 Pro' },
+      'iphone-15promax': { width: 430, height: 932, columns: 4, margin: 16, gutter: 16, name: 'iPhone 15 Pro Max' },
+      'iphone-16':       { width: 393, height: 852, columns: 4, margin: 16, gutter: 16, name: 'iPhone 16' },
+      'iphone-16promax': { width: 440, height: 956, columns: 4, margin: 16, gutter: 16, name: 'iPhone 16 Pro Max' },
+      'ipad-mini':       { width: 744, height: 1133, columns: 6, margin: 20, gutter: 16, name: 'iPad Mini' },
+      'ipad-air':        { width: 820, height: 1180, columns: 8, margin: 20, gutter: 16, name: 'iPad Air' },
+      'ipad-pro':        { width: 834, height: 1194, columns: 8, margin: 20, gutter: 16, name: 'iPad Pro 11"' },
+      'ipad-pro-13':     { width: 1024, height: 1366, columns: 8, margin: 20, gutter: 20, name: 'iPad Pro 13"' },
+    };
+
+    const ALL_PHONES = ['iphone-se','iphone-13mini','iphone-15','iphone-15pro','iphone-15promax','iphone-16','iphone-16promax'];
+    const ALL_IPADS = ['ipad-mini','ipad-air','ipad-pro','ipad-pro-13'];
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Update spec display
+    function updateM3Spec() {
+      const bp = document.getElementById('m3-breakpoint').value;
+      const el = document.getElementById('m3-spec-detail');
+      if (bp === 'all') {
+        el.innerHTML = Object.values(M3_SPECS).map(s =>
+          `<b>${s.name}</b>: <span>${s.columns}</span> cols, <span>${s.margin}</span>px margin, <span>${s.gutter}</span>px gutter`
+        ).join('<br>');
+      } else {
+        const s = M3_SPECS[bp];
+        el.innerHTML = `<span>${s.columns}</span> columns<br><span>${s.margin}</span>px margins<br><span>${s.gutter}</span>px gutters<br>Frame: ${s.width} x ${s.height}`;
+      }
+    }
+
+    function updateIosSpec() {
+      const bp = document.getElementById('ios-breakpoint').value;
+      const el = document.getElementById('ios-spec-detail');
+      const getSpecs = (key) => {
+        if (key === 'all-phones') return ALL_PHONES.map(k => IOS_SPECS[k]);
+        if (key === 'all-ipads') return ALL_IPADS.map(k => IOS_SPECS[k]);
+        if (key === 'all') return Object.values(IOS_SPECS);
+        return [IOS_SPECS[key]];
+      };
+      const specs = getSpecs(bp);
+      el.innerHTML = specs.map(s =>
+        `<b>${s.name}</b>: <span>${s.columns}</span> cols, <span>${s.margin}</span>pt margin, <span>${s.gutter}</span>pt gutter`
+      ).join('<br>');
+    }
+
+    document.getElementById('m3-breakpoint').addEventListener('change', updateM3Spec);
+    document.getElementById('ios-breakpoint').addEventListener('change', updateIosSpec);
+
+    updateM3Spec();
+    updateIosSpec();
+
+    // Send to plugin
+    document.getElementById('m3-apply').addEventListener('click', () => {
+      parent.postMessage({
+        pluginMessage: {
+          type: 'create-m3',
+          breakpoint: document.getElementById('m3-breakpoint').value,
+          layoutType: document.getElementById('m3-layout').value,
+          createFrame: document.getElementById('m3-frame').checked,
+        }
+      }, '*');
+    });
+
+    document.getElementById('ios-apply').addEventListener('click', () => {
+      parent.postMessage({
+        pluginMessage: {
+          type: 'create-ios',
+          breakpoint: document.getElementById('ios-breakpoint').value,
+          layoutType: document.getElementById('ios-layout').value,
+          createFrame: document.getElementById('ios-frame').checked,
+        }
+      }, '*');
+    });
+
+    window.onmessage = (event) => {
+      if (event.data.pluginMessage && event.data.pluginMessage.type === 'success') {
+        document.querySelector('.primary') && (document.querySelector('.primary').textContent = 'Done!');
+        setTimeout(() => {
+          const active = document.querySelector('.section.active .primary');
+          if (active) active.textContent = active.id === 'm3-apply' ? 'Create M3 Grid' : 'Create iOS Grid';
+        }, 1500);
+      }
+    };
+  </script>
+</body>
+</html>
